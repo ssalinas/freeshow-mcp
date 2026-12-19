@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "freeshow",
+  "display_name": "FreeShow",
+  "version": "0.1.0",
+  "description": "Build presentations and run a live show in FreeShow.",
+  "long_description": "Connects Claude to FreeShow (freeshow.app) running on this computer or your network. Create songs and presentations from plain text, plan services as projects, and control the live output: slides, scripture, media, overlays, audio, timers and more. Turn on the API in FreeShow under Settings > Connection > API first.",
+  "author": {
+    "name": "freeshow-mcp contributors",
+    "url": "https://github.com/ssalinas/freeshow-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ssalinas/freeshow-mcp"
+  },
+  "homepage": "https://github.com/ssalinas/freeshow-mcp",
+  "documentation": "https://github.com/ssalinas/freeshow-mcp#readme",
+  "support": "https://github.com/ssalinas/freeshow-mcp/issues",
+  "license": "MIT",
+  "keywords": ["freeshow", "church", "worship", "presentation", "lyrics", "projection"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "FREESHOW_HOST": "${user_config.host}",
+        "FREESHOW_PORT": "${user_config.port}",
+        "FREESHOW_PASSWORD": "${user_config.password}",
+        "FREESHOW_TOOLSETS": "${user_config.toolsets}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=20.0.0" }
+  },
+  "user_config": {
+    "host": {
+      "type": "string",
+      "title": "FreeShow host",
+      "description": "Computer running FreeShow. Keep 127.0.0.1 if it is this computer, or enter its IP address on your network.",
+      "default": "127.0.0.1",
+      "required": false
+    },
+    "port": {
+      "type": "number",
+      "title": "API port",
+      "description": "The API port shown in FreeShow under Settings > Connection > API.",
+      "default": 5505,
+      "min": 1,
+      "max": 65535,
+      "required": false
+    },
+    "password": {
+      "type": "string",
+      "title": "API password",
+      "description": "Only if you set a password for the API in FreeShow.",
+      "sensitive": true,
+      "required": false
+    },
+    "toolsets": {
+      "type": "string",
+      "title": "Toolsets",
+      "description": "Comma-separated tool groups: authoring (create and edit shows and projects), control (run the live output), advanced (raw API access). Use 'all' for everything.",
+      "default": "authoring,control",
+      "required": false
+    }
+  }
+}
